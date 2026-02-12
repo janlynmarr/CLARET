@@ -74,6 +74,14 @@ export default function Notifications() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        <Pressable
+          style={styles.backBtn}
+          onPress={() => router.push("/home")}
+        >
+          <Ionicons name="arrow-back" size={20} color={TEXT} />
+          <Text style={styles.backText}>Back</Text>
+        </Pressable>
+
         <Text style={styles.title}>Notifications</Text>
 
         <View style={{ marginTop: 10 }}>
@@ -149,6 +157,19 @@ const styles = StyleSheet.create({
 
   container: { flex: 1, backgroundColor: BG },
   content: { padding: 18, paddingBottom: 30 },
+
+  backBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 10,
+    alignSelf: "flex-start",
+  },
+  backText: {
+    marginLeft: 4,
+    fontWeight: "700",
+    color: TEXT,
+    fontSize: 14,
+  },
 
   title: {
     fontSize: 26,

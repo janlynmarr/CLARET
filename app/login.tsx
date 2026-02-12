@@ -18,13 +18,19 @@ const BORDER = "#E7E7E7";
 const TEXT = "#111";
 const MUTED = "#8A8A8A";
 
+const BLOOD_BANK_EMAIL = "bloodbank@claret.com";
+
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const onLogin = () => {
-    // TODO: connect to backend later
-    router.replace("/home");
+    // Route blood bank accounts to the blood bank dashboard
+    if (email.trim().toLowerCase() === BLOOD_BANK_EMAIL) {
+      router.replace("/blood-bank-home");
+    } else {
+      router.replace("/home");
+    }
   };
 
   return (
@@ -82,7 +88,7 @@ export default function Login() {
 
             <Pressable
               style={styles.btn}
-              onPress={() => router.replace("/home")}
+              onPress={onLogin}
             >
               <Text style={styles.btnText}>Log in</Text>
             </Pressable>

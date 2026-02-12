@@ -14,6 +14,9 @@ export default function RootLayout() {
       <Stack.Screen name="donation-history" />
       <Stack.Screen name="notifications" />
       <Stack.Screen name="profile" />
+      <Stack.Screen name="request-blood" />
+      <Stack.Screen name="request-details" />
+      <Stack.Screen name="blood-bank-home" />
     </Stack>
   );
 }
